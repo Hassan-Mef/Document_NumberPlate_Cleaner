@@ -62,14 +62,16 @@ for i = 1:numImages
     % Convert to double
     img = im2double(img);
 
-    % Apply Gaussian blur
-    img = imgaussfilt(img, 1.2);
 
-    % Add Gaussian noise
-    img = imnoise(img, 'gaussian', 0, 0.002);
+    % 1. Apply stronger Gaussian blur
+    img = imgaussfilt(img, 1.8);
 
-    % Reduce contrast
-    img = 0.75 * img + 0.125;
+    % 2. Add stronger Gaussian noise
+    img = imnoise(img, 'gaussian', 0, 0.008);
+
+    % 3. Reduce contrast
+    img = 0.60 * (img - 0.5) + 0.5;
+
 
     % Convert to uint8
     img = im2uint8(img);
