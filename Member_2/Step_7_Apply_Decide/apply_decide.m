@@ -4,9 +4,21 @@
 projectRoot = fileparts(fileparts(fileparts( ...
     mfilename('fullpath'))));
 
-dataFolder = fullfile(projectRoot, 'results', 'intermediate');
+dataFolder = fullfile(projectRoot, ...
+    'results', 'intermediate');
 
-load(fullfile(dataFolder, 'analysis_data.mat'));
+%% Load current image data
+
+analysisFile = fullfile(dataFolder, ...
+    [sourceStem '_analysis_data.mat']);
+
+if ~isfile(analysisFile)
+    error('Analysis data not found for %s', sourceName);
+end
+
+load(analysisFile, 'grayImg');
+
+fprintf('Filter comparison: %s\n', sourceName);
 
 %% Define filter configurations
 
@@ -39,6 +51,7 @@ end
 %% Display comparison
 
 if showFigures
+
     figure('Name', 'Step 7 - Filter Comparison');
 
     subplot(2,2,1);
@@ -56,11 +69,15 @@ if showFigures
     subplot(2,2,4);
     imshow(filteredImages{3});
     title('Filter C: Order 30');
+
 end
 
 %% Calculate basic comparison measurements
 
-fprintf('\nFilter Comparison\n');
+fprintf('\nFilter Comparison for %s\n', sourceName);
+
+imageVariances = zeros(1,3);
+edgeMeasures = zeros(1,3);
 
 for i = 1:3
 
@@ -68,11 +85,16 @@ for i = 1:3
     imageVariance = var(filteredImages{i}(:));
 
     % Mean horizontal and vertical intensity differences
-    horizontalGradient = mean(abs(diff(filteredImages{i},1,2)), 'all');
+    horizontalGradient = mean( ...
+        abs(diff(filteredImages{i},1,2)), 'all');
 
-    verticalGradient = mean(abs(diff(filteredImages{i},1,1)), 'all');
+    verticalGradient = mean( ...
+        abs(diff(filteredImages{i},1,1)), 'all');
 
     edgeMeasure = horizontalGradient + verticalGradient;
+
+    imageVariances(i) = imageVariance;
+    edgeMeasures(i) = edgeMeasure;
 
     fprintf('\nFilter %c:\n', char('A'+i-1));
     fprintf('Variance: %.6f\n', imageVariance);
@@ -86,7 +108,11 @@ selectedImg = filteredImages{2};
 
 %% Save results
 
-save(fullfile(dataFolder, 'comparison_data.mat'), ...
-    'filteredImages', 'selectedImg', 'orders', 'cutoffs');
+save(fullfile(dataFolder, ...
+    [sourceStem '_comparison_data.mat']), ...
+    'filteredImages', 'selectedImg', ...
+    'orders', 'cutoffs', ...
+    'imageVariances', 'edgeMeasures', ...
+    'sourceName', 'sourceStem');
 
 disp('Step 7 completed.');

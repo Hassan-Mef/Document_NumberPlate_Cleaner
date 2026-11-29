@@ -1,13 +1,24 @@
 
-
 %% Project paths
 
 projectRoot = fileparts(fileparts(fileparts( ...
     mfilename('fullpath'))));
 
-dataFolder = fullfile(projectRoot, 'results', 'intermediate');
+dataFolder = fullfile(projectRoot, ...
+    'results', 'intermediate');
 
-load(fullfile(dataFolder, 'analysis_data.mat'));
+%% Load current image data
+
+analysisFile = fullfile(dataFolder, ...
+    [sourceStem '_analysis_data.mat']);
+
+if ~isfile(analysisFile)
+    error('Analysis data not found for %s', sourceName);
+end
+
+load(analysisFile, 'grayImg');
+
+fprintf('FIR filter design: %s\n', sourceName);
 
 %% FIR filter specifications
 
@@ -36,7 +47,6 @@ lowpassImg = conv2(lowpassImg, hLow', 'same');
 lowpassImg = min(max(lowpassImg, 0), 1);
 
 %% Display filter responses
-
 
 if showFigures
 
@@ -70,8 +80,6 @@ if showFigures
     ylabel('Amplitude');
     grid on;
 
-    %% Display image filtering result
-
     figure('Name', 'FIR Image Filtering');
 
     subplot(1,2,1);
@@ -81,11 +89,15 @@ if showFigures
     subplot(1,2,2);
     imshow(lowpassImg);
     title('FIR Low-pass Output');
+
 end
+
 %% Save filter data
 
-save(fullfile(dataFolder, 'fir_data.mat'), ...
+save(fullfile(dataFolder, ...
+    [sourceStem '_fir_data.mat']), ...
     'hLow', 'hHigh', 'Hlow', 'Hhigh', ...
-    'w', 'lowpassImg', 'order', 'cutoff');
+    'w', 'lowpassImg', 'order', 'cutoff', ...
+    'sourceName', 'sourceStem');
 
 disp('Step 6 completed.');

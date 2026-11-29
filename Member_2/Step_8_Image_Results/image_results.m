@@ -4,18 +4,32 @@
 projectRoot = fileparts(fileparts(fileparts( ...
     mfilename('fullpath'))));
 
-dataFolder = fullfile(projectRoot, 'results', 'intermediate');
+dataFolder = fullfile(projectRoot, ...
+    'results', 'intermediate');
 
-finalFolder = fullfile(projectRoot, 'results', 'final');
+finalFolder = fullfile(projectRoot, ...
+    'results', 'final');
 
 if ~isfolder(finalFolder)
     mkdir(finalFolder);
 end
 
-%% Load previous results
+%% Load current image data
 
-load(fullfile(dataFolder, 'analysis_data.mat'));
-load(fullfile(dataFolder, 'comparison_data.mat'));
+analysisFile = fullfile(dataFolder, ...
+    [sourceStem '_analysis_data.mat']);
+
+comparisonFile = fullfile(dataFolder, ...
+    [sourceStem '_comparison_data.mat']);
+
+if ~isfile(analysisFile) || ~isfile(comparisonFile)
+    error('Required data files not found for %s', sourceName);
+end
+
+load(analysisFile, 'rgbImg', 'grayImg');
+load(comparisonFile, 'selectedImg');
+
+fprintf('Final image enhancement: %s\n', sourceName);
 
 %% Final contrast enhancement
 
@@ -36,6 +50,7 @@ end
 %% Display final comparison
 
 if showFigures
+
     figure('Name', 'Step 8 - Final Image Result');
 
     subplot(1,3,1);
@@ -49,14 +64,13 @@ if showFigures
     subplot(1,3,3);
     imshow(finalImg);
     title('Final Enhanced Image');
+
 end
 
-%% Save final image
+%% Save final image using original image identifier
 
-% Generate a unique output filename
-outputName = sprintf('plate_%03d_final.png', imageIndex);
+outputName = [sourceStem '_final.png'];
 
-% Save final enhanced image
 imwrite(finalImg, fullfile(finalFolder, outputName));
 
 fprintf('Saved final image: %s\n', outputName);
