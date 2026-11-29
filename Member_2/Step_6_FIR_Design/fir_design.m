@@ -37,48 +37,51 @@ lowpassImg = min(max(lowpassImg, 0), 1);
 
 %% Display filter responses
 
-figure('Name', 'Step 6 - FIR Design');
 
-subplot(2,2,1);
-plot(w/pi, abs(Hlow));
-title('Low-pass FIR Response');
-xlabel('Normalized Frequency');
-ylabel('Magnitude');
-grid on;
+if showFigures
 
-subplot(2,2,2);
-plot(w/pi, abs(Hhigh));
-title('High-pass FIR Response');
-xlabel('Normalized Frequency');
-ylabel('Magnitude');
-grid on;
+    figure('Name', 'Step 6 - FIR Design');
 
-subplot(2,2,3);
-stem(0:order, hLow, 'filled');
-title('Low-pass FIR Impulse Response');
-xlabel('Sample');
-ylabel('Amplitude');
-grid on;
+    subplot(2,2,1);
+    plot(w/pi, abs(Hlow));
+    title('Low-pass FIR Response');
+    xlabel('Normalized Frequency');
+    ylabel('Magnitude');
+    grid on;
 
-subplot(2,2,4);
-stem(0:order, hHigh, 'filled');
-title('High-pass FIR Impulse Response');
-xlabel('Sample');
-ylabel('Amplitude');
-grid on;
+    subplot(2,2,2);
+    plot(w/pi, abs(Hhigh));
+    title('High-pass FIR Response');
+    xlabel('Normalized Frequency');
+    ylabel('Magnitude');
+    grid on;
 
-%% Display image filtering result
+    subplot(2,2,3);
+    stem(0:order, hLow, 'filled');
+    title('Low-pass FIR Impulse Response');
+    xlabel('Sample');
+    ylabel('Amplitude');
+    grid on;
 
-figure('Name', 'FIR Image Filtering');
+    subplot(2,2,4);
+    stem(0:order, hHigh, 'filled');
+    title('High-pass FIR Impulse Response');
+    xlabel('Sample');
+    ylabel('Amplitude');
+    grid on;
 
-subplot(1,2,1);
-imshow(grayImg);
-title('Input Image');
+    %% Display image filtering result
 
-subplot(1,2,2);
-imshow(lowpassImg);
-title('FIR Low-pass Output');
+    figure('Name', 'FIR Image Filtering');
 
+    subplot(1,2,1);
+    imshow(grayImg);
+    title('Input Image');
+
+    subplot(1,2,2);
+    imshow(lowpassImg);
+    title('FIR Low-pass Output');
+end
 %% Save filter data
 
 save(fullfile(dataFolder, 'fir_data.mat'), ...

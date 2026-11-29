@@ -38,23 +38,25 @@ end
 
 %% Display comparison
 
-figure('Name', 'Step 7 - Filter Comparison');
+if showFigures
+    figure('Name', 'Step 7 - Filter Comparison');
 
-subplot(2,2,1);
-imshow(grayImg);
-title('Degraded Input');
+    subplot(2,2,1);
+    imshow(grayImg);
+    title('Degraded Input');
 
-subplot(2,2,2);
-imshow(filteredImages{1});
-title('Filter A: Order 10');
+    subplot(2,2,2);
+    imshow(filteredImages{1});
+    title('Filter A: Order 10');
 
-subplot(2,2,3);
-imshow(filteredImages{2});
-title('Filter B: Order 20');
+    subplot(2,2,3);
+    imshow(filteredImages{2});
+    title('Filter B: Order 20');
 
-subplot(2,2,4);
-imshow(filteredImages{3});
-title('Filter C: Order 30');
+    subplot(2,2,4);
+    imshow(filteredImages{3});
+    title('Filter C: Order 30');
+end
 
 %% Calculate basic comparison measurements
 

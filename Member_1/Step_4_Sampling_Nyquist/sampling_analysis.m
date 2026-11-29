@@ -15,16 +15,19 @@ filteredImg = conv2(grayImg, kernel, 'same');
 % Downsampling after filtering
 antiAliased = filteredImg(1:D:end, 1:D:end);
 % Display results
-figure('Name', 'Step 4 - Sampling and Nyquist');
-subplot(1,3,1);
-imshow(grayImg);
-title('Original Image');
-subplot(1,3,2);
-imshow(downsampled);
-title('Direct Downsampling');
-subplot(1,3,3);
-imshow(antiAliased);
-title('Filtered Downsampling');
+
+if showFigures
+    figure('Name', 'Step 4 - Sampling and Nyquist');
+    subplot(1,3,1);
+    imshow(grayImg);
+    title('Original Image');
+    subplot(1,3,2);
+    imshow(downsampled);
+    title('Direct Downsampling');
+    subplot(1,3,3);
+    imshow(antiAliased);
+    title('Filtered Downsampling');
+end
 % Save results
 save(fullfile(dataFolder, 'sampling_data.mat'), ...
     'downsampled', 'antiAliased', 'D');

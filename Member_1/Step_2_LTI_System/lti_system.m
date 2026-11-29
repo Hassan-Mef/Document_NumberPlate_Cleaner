@@ -23,16 +23,19 @@ y_separate = a*conv2(x1, kernel, 'same') + ...
 linearityError = max(abs(y_combined(:) - y_separate(:)));
 fprintf('Linearity error: %.12f\n', linearityError);
 % Display results
-figure('Name', 'Step 2 - LTI System');
-subplot(1,3,1);
-imshow(grayImg);
-title('Input Image');
-subplot(1,3,2);
-imshow(kernel, []);
-title('Impulse Response');
-subplot(1,3,3);
-imshow(ltiImg);
-title('Convolution Output');
+
+if showFigures
+    figure('Name', 'Step 2 - LTI System');
+    subplot(1,3,1);
+    imshow(grayImg);
+    title('Input Image');
+    subplot(1,3,2);
+    imshow(kernel, []);
+    title('Impulse Response');
+    subplot(1,3,3);
+    imshow(ltiImg);
+    title('Convolution Output');
+end
 % Save data
 save(fullfile(dataFolder, 'lti_data.mat'), ...
     'h', 'kernel', 'ltiImg', 'linearityError');

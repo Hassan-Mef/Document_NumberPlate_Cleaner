@@ -23,23 +23,25 @@ bilinearImg = imresize(downsampled, targetSize, 'bilinear');
 
 %% Display results
 
-figure('Name', 'Step 5 - Resampling');
+if showFigures
+    figure('Name', 'Step 5 - Resampling');
 
-subplot(2,2,1);
-imshow(grayImg);
-title('Original Image');
+    subplot(2,2,1);
+    imshow(grayImg);
+    title('Original Image');
 
-subplot(2,2,2);
-imshow(downsampled);
-title('Downsampled Image');
+    subplot(2,2,2);
+    imshow(downsampled);
+    title('Downsampled Image');
 
-subplot(2,2,3);
-imshow(nearestImg);
-title('Nearest Neighbour');
+    subplot(2,2,3);
+    imshow(nearestImg);
+    title('Nearest Neighbour');
 
-subplot(2,2,4);
-imshow(bilinearImg);
-title('Bilinear Interpolation');
+    subplot(2,2,4);
+    imshow(bilinearImg);
+    title('Bilinear Interpolation');
+end
 
 %% Save results
 

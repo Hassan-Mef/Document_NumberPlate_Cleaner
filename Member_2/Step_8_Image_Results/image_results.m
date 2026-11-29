@@ -35,23 +35,31 @@ end
 
 %% Display final comparison
 
-figure('Name', 'Step 8 - Final Image Result');
+if showFigures
+    figure('Name', 'Step 8 - Final Image Result');
 
-subplot(1,3,1);
-imshow(rgbImg);
-title('Original RGB Image');
+    subplot(1,3,1);
+    imshow(rgbImg);
+    title('Original RGB Image');
 
-subplot(1,3,2);
-imshow(grayImg);
-title('Degraded Grayscale Image');
+    subplot(1,3,2);
+    imshow(grayImg);
+    title('Degraded Grayscale Image');
 
-subplot(1,3,3);
-imshow(finalImg);
-title('Final Enhanced Image');
+    subplot(1,3,3);
+    imshow(finalImg);
+    title('Final Enhanced Image');
+end
 
 %% Save final image
 
-imwrite(finalImg, fullfile(finalFolder, 'final_enhanced.png'));
+% Generate a unique output filename
+outputName = sprintf('plate_%03d_final.png', imageIndex);
+
+% Save final enhanced image
+imwrite(finalImg, fullfile(finalFolder, outputName));
+
+fprintf('Saved final image: %s\n', outputName);
 
 disp('Final enhanced image saved successfully.');
 disp('Step 8 completed.');
