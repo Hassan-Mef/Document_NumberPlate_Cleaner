@@ -6,9 +6,9 @@ close all;
 
 projectRoot = fileparts(mfilename('fullpath'));
 
-%% List of all methodology scripts
+%% Methodology scripts
 
-steps = {
+methodologyScripts = {
     'Member_1/Step_1_Acquisition_Analysis/analyse_images.m'
     'Member_1/Step_2_LTI_System/lti_system.m'
     'Member_1/Step_3_Z_Transform/z_transform_analysis.m'
@@ -22,19 +22,20 @@ steps = {
 
 %% Execute all steps
 
-for i = 1:length(steps)
+for stepIndex = 1:length(methodologyScripts)
 
-    scriptPath = fullfile(projectRoot, steps{i});
-
-    if ~isfile(scriptPath)
-        error('Missing file: %s', scriptPath);
-    end
+    currentScript = fullfile(projectRoot, ...
+        methodologyScripts{stepIndex});
 
     fprintf('\n====================================\n');
-    fprintf('Running Methodology Step %d\n', i);
+    fprintf('Running Methodology Step %d\n', stepIndex);
     fprintf('====================================\n');
 
-    run(scriptPath);
+    if ~isfile(currentScript)
+        error('Missing file: %s', currentScript);
+    end
+
+    run(currentScript);
 
 end
 
