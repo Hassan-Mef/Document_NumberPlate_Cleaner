@@ -3,33 +3,29 @@ clc;
 clear;
 close all;
 
-% Get the directory where this script is saved
+%% Get script directory
+
 scriptFolder = fileparts(mfilename('fullpath'));
 
-% Define folders
+%% Define folders
+
 inputFolder = fullfile(scriptFolder, 'original');
 outputFolder = fullfile(scriptFolder, 'degraded_images');
 
-% Display paths for debugging
-fprintf('Input folder: %s\n', inputFolder);
-
-% Check if input folder exists
 if ~isfolder(inputFolder)
-    error('Original folder not found. Check folder location.');
+    error('Original folder not found.');
 end
 
-% Create output folder
 if ~isfolder(outputFolder)
     mkdir(outputFolder);
 end
 
-% Read all files from original folder
+%% Read supported image files
+
 allFiles = dir(inputFolder);
 
-% Supported image extensions
 validExtensions = {'.jpg', '.jpeg', '.png', '.bmp'};
 
-% Keep only supported image files
 files = [];
 
 for i = 1:length(allFiles)
@@ -44,46 +40,68 @@ for i = 1:length(allFiles)
     end
 end
 
-% Check number of images
 numImages = min(30, length(files));
 
-fprintf('Found %d images.\n', length(files));
-
 if numImages == 0
-    error('No supported image files found in original folder.');
+    error('No supported images found.');
 end
 
-% Process images
+fprintf('Found %d original images.\n', length(files));
+fprintf('Processing %d images.\n', numImages);
+
+%% Create mapping table
+
+mapping = cell(numImages, 2);
+
+%% Process images
+
 for i = 1:numImages
 
-    % Read image
-    img = imread(fullfile(inputFolder, files(i).name));
+    %% Read original image
 
-    % Convert to double
+    originalName = files(i).name;
+
+    img = imread(fullfile(inputFolder, originalName));
+
     img = im2double(img);
 
+    %% Apply degradation
 
-    % 1. Apply stronger Gaussian blur
     img = imgaussfilt(img, 1.8);
 
-    % 2. Add stronger Gaussian noise
     img = imnoise(img, 'gaussian', 0, 0.008);
 
-    % 3. Reduce contrast
     img = 0.60 * (img - 0.5) + 0.5;
 
+    %% Convert to uint8
 
-    % Convert to uint8
     img = im2uint8(img);
 
-    % Save image
+    %% Save degraded image
+
     outputName = sprintf('plate_%03d_degraded.png', i);
 
     imwrite(img, fullfile(outputFolder, outputName));
 
+    %% Store original-to-degraded mapping
+
+    mapping{i, 1} = outputName;
+    mapping{i, 2} = originalName;
+
     fprintf('Processed %d/%d: %s\n', ...
-        i, numImages, files(i).name);
+        i, numImages, originalName);
 
 end
+
+%% Save mapping CSV
+
+mappingTable = cell2table(mapping, ...
+    'VariableNames', {'DegradedImage', 'OriginalImage'});
+
+mappingFile = fullfile(scriptFolder, 'image_mapping.csv');
+
+writetable(mappingTable, mappingFile);
+
+fprintf('\nMapping saved: %s\n', mappingFile);
 
 disp('All images processed successfully!');
