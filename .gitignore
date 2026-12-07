@@ -1,1 +1,20 @@
 results/final
+results/intermediate
+results/figures
+results/graphs
+
+# Original and generated image datasets
+input_images/original/
+input_images/degraded_images/
+input_images/document_orignal/
+datasets/
+
+# Generated intermediate and final data
+results/intermediate/
+results/final/
+results/figures/
+
+# MATLAB temporary files
+*.asv
+*.m~
+*.mex*
