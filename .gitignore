@@ -1,18 +1,34 @@
-results/final
-results/intermediate
-results/figures
-results/graphs
+# Exclude all experiments
+experiments/
 
-# Original and generated image datasets
+# Exclude datasets and input images
+datasets/
 input_images/original/
 input_images/degraded_images/
 input_images/document_orignal/
-datasets/
 
-# Generated intermediate and final data
-results/intermediate/
-results/final/
-results/figures/
+# Exclude MATLAB data files
+*.mat
+
+# Exclude generated images by default
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.png
+
+# Keep all results folders
+!results/
+!results/**/
+
+# Keep CSV files throughout results
+!results/**/*.csv
+
+# Keep graph PNGs
+!results/**/graphs/
+!results/**/graphs/*.png
 
 # MATLAB temporary files
 *.asv
