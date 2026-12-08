@@ -1,3 +1,4 @@
+
 # Exclude all experiments
 experiments/
 
@@ -10,7 +11,7 @@ input_images/document_orignal/
 # Exclude MATLAB data files
 *.mat
 
-# Exclude generated images by default
+# Ignore generated images by default
 *.jpg
 *.jpeg
 *.bmp
@@ -23,14 +24,19 @@ input_images/document_orignal/
 !results/
 !results/**/
 
+# Allow generated images inside results
+!results/**/*.jpg
+!results/**/*.jpeg
+!results/**/*.bmp
+!results/**/*.tif
+!results/**/*.tiff
+!results/**/*.webp
+!results/**/*.png
+
 # Keep CSV files throughout results
 !results/**/*.csv
 
-# Keep graph PNGs
-!results/**/graphs/
-!results/**/graphs/*.png
-
 # MATLAB temporary files
 *.asv
-*.m~
+*m~
 *.mex*
